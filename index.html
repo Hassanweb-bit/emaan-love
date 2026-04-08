@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Emaan ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+.page {
+  display: none;
+  height: 100vh;
+  width: 100vw;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+.active {
+  display: flex;
+}
+
+/* Background */
+.bg {
+  background: pink;
+  background-image: radial-gradient(circle, #ff9a9e 20%, transparent 20%),
+                    radial-gradient(circle, #fad0c4 20%, transparent 20%);
+  background-size: 50px 50px;
+}
+
+h1 {
+  color: white;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 5px #ff4d6d;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background-color: #555;
+  color: white;
+}
+
+</style>
+</head>
+<body>
+
+<div id="page1" class="page bg active">
+  <h1>Emaan ❤️ I am really sorry my love</h1>
+  <button onclick="nextPage(2)">Next</button>
+</div>
+
+<div id="page2" class="page bg">
+  <h1>I love you my guriya 💕<br>Do you love me?</h1>
+  <button class="yes" id="yes1" onclick="nextPage(3)">Yes ❤️</button>
+  <button class="no" id="no1" onclick="shrinkNo('no1','yes1')">No 💔</button>
+</div>
+
+<div id="page3" class="page bg">
+  <h1>Emaan will you be my cutiepie? 🥺</h1>
+  <button class="yes" id="yes2" onclick="finalLove()">Yes 💖</button>
+  <button class="no" id="no2" onclick="shrinkNo('no2','yes2')">No 💔</button>
+</div>
+
+<script>
+function nextPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + page).classList.add('active');
+}
+
+function shrinkNo(noId, yesId) {
+  let noBtn = document.getElementById(noId);
+  let yesBtn = document.getElementById(yesId);
+
+  let noSize = noBtn.offsetWidth;
+  let yesSize = yesBtn.offsetWidth;
+
+  noBtn.style.transform = 'scale(0.8)';
+  yesBtn.style.transform = 'scale(1.2)';
+}
+
+function finalLove() {
+  document.body.innerHTML = `
+    <div style="height:100vh;display:flex;justify-content:center;align-items:center;background:pink;color:white;font-size:30px;text-align:center;">
+      Emaan ❤️ I love you forever 💞<br>You are mine always 💍
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
